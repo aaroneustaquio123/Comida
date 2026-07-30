@@ -38,7 +38,8 @@
   .loading-text { color:var(--muted); font-size:0.9rem; }
 
   header { text-align:center; padding:40px 0 30px; }
-  .logo-emoji { font-size:3rem; display:block; animation:float 3s ease-in-out infinite; }
+  .icon-xl { width:56px; height:56px; display:block; margin:0 auto; color:var(--gold); animation:float 3s ease-in-out infinite; }
+  .icon-xl svg { width:100%; height:100%; }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
   h1 {
     font-family:'Playfair Display',serif; font-size:clamp(2.2rem,6vw,3.8rem); font-weight:900; line-height:1.1;
@@ -46,6 +47,10 @@
     -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin:10px 0 6px;
   }
   .subtitle { color:var(--muted); font-size:0.95rem; letter-spacing:0.05em; }
+
+  /* generic icon helper */
+  .icon { display:inline-flex; align-items:center; justify-content:center; width:1em; height:1em; vertical-align:-0.15em; }
+  .icon svg { width:100%; height:100%; }
 
   .month-bar {
     display:flex; align-items:center; justify-content:center; gap:16px; margin:28px 0 36px;
@@ -66,7 +71,8 @@
   .player-card.aaron::before { background:linear-gradient(90deg, var(--aaron), var(--gold)); }
   .player-card.andrea::before { background:linear-gradient(90deg, var(--andrea), #e0a5d0); }
   .player-card:hover { transform:translateY(-4px); }
-  .player-name { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:8px; }
+  .player-name { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .player-name .icon { width:1.1em; height:1.1em; }
   .player-card.aaron .player-name { color:var(--aaron); }
   .player-card.andrea .player-name { color:var(--andrea); }
   .player-count { font-size:3.5rem; font-weight:300; line-height:1; margin:8px 0; }
@@ -80,17 +86,19 @@
   .winner-banner {
     text-align:center; padding:14px 20px; border-radius:14px; margin-bottom:30px;
     font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700;
-    display:none; animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    display:none; align-items:center; justify-content:center; gap:10px;
+    animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
+  .winner-banner .icon { width:1.3em; height:1.3em; flex-shrink:0; }
   @keyframes popIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
-  .winner-banner.show { display:block; }
+  .winner-banner.show { display:flex; }
   .winner-banner.aaron { background:rgba(232,137,106,0.12); border:1px solid rgba(232,137,106,0.35); color:#B5603A; }
   .winner-banner.andrea { background:rgba(201,123,175,0.12); border:1px solid rgba(201,123,175,0.35); color:#8A4A78; }
   .winner-banner.tie { background:rgba(242,197,114,0.15); border:1px solid rgba(242,197,114,0.4); color:#9A7020; }
 
   .upload-section { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:36px; }
   .upload-card { background:var(--card); border-radius:20px; padding:20px; border:1px solid var(--border); box-shadow:0 2px 14px rgba(180,130,100,0.08); }
-  .upload-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:14px; }
+  .upload-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
   .upload-card.aaron h3 { color:var(--aaron); }
   .upload-card.andrea h3 { color:var(--andrea); }
 
@@ -111,18 +119,21 @@
   .upload-card.aaron .drop-zone:hover, .upload-card.aaron .drop-zone.drag-over { border-color:var(--aaron); }
   .upload-card.andrea .drop-zone:hover, .upload-card.andrea .drop-zone.drag-over { border-color:var(--andrea); }
   .drop-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .drop-icon { font-size:2rem; margin-bottom:6px; display:block; }
+  .drop-icon { width:32px; height:32px; margin:0 auto 6px; color:var(--muted); }
+  .drop-icon svg { width:100%; height:100%; }
   .drop-text { font-size:0.82rem; color:var(--muted); }
   .preview-img { width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; display:none; }
 
-  .btn { width:100%; padding:11px; border-radius:12px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; transition:all 0.2s; }
+  .btn { width:100%; padding:11px; border-radius:12px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn .icon { width:1.1em; height:1.1em; }
   .btn-aaron { background:linear-gradient(135deg, #E8896A, #F2B48A); color:#fff; }
   .btn-andrea { background:linear-gradient(135deg, #C97BAF, #E0A5D0); color:#fff; }
   .btn:hover { transform:translateY(-2px); filter:brightness(1.1); }
   .btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; filter:none; }
 
   .gallery-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-  .gallery-header h2 { font-family:'Playfair Display',serif; font-size:1.5rem; }
+  .gallery-header h2 { font-family:'Playfair Display',serif; font-size:1.5rem; display:flex; align-items:center; gap:10px; }
+  .gallery-header h2 .icon { width:1.2em; height:1.2em; color:var(--aaron); }
   .filter-tabs { display:flex; gap:8px; }
   .tab { padding:6px 14px; border-radius:20px; border:1px solid var(--border); background:none; color:var(--muted); cursor:pointer; font-size:0.82rem; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
   .tab.active.all { background:var(--card2); color:var(--text); border-color:rgba(180,130,100,0.3); }
@@ -130,7 +141,7 @@
   .tab.active.andrea { background:rgba(201,123,175,0.15); color:#8A4A78; border-color:var(--andrea); }
   .tab:hover { color:var(--text); }
 
-  .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:16px; }
   .post-card {
     background:var(--card); border-radius:18px; overflow:hidden;
     border:1px solid var(--border); box-shadow:0 3px 16px rgba(180,130,100,0.10);
@@ -142,21 +153,27 @@
   .post-card.aaron .post-accent { background:linear-gradient(90deg, #E8896A, #F2C572); }
   .post-card.andrea .post-accent { background:linear-gradient(90deg, #C97BAF, #E0A5D0); }
   .post-img { width:100%; height:180px; object-fit:cover; display:block; }
-  .post-img-placeholder { width:100%; height:180px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:rgba(180,130,100,0.05); }
+  .post-img-placeholder { width:100%; height:180px; display:flex; align-items:center; justify-content:center; background:rgba(180,130,100,0.05); color:var(--muted); }
+  .post-img-placeholder .icon { width:44px; height:44px; }
   .post-body { padding:14px; }
-  .post-owner { font-size:0.75rem; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; }
+  .post-owner { font-size:0.75rem; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; display:flex; align-items:center; gap:6px; }
+  .post-owner .icon { width:1.1em; height:1.1em; }
   .post-card.aaron .post-owner { color:#B5603A; }
   .post-card.andrea .post-owner { color:#8A4A78; }
   .post-caption { font-size:0.88rem; color:var(--text); line-height:1.4; margin-bottom:8px; }
   .post-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
-  .post-date { font-size:0.75rem; color:var(--muted); }
-  .delete-btn { background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.78rem; padding:3px 8px; border-radius:6px; transition:all 0.2s; }
+  .post-date { font-size:0.75rem; color:var(--muted); display:flex; align-items:center; gap:5px; }
+  .post-date .icon { width:1em; height:1em; }
+  .delete-btn { background:none; border:none; color:var(--muted); cursor:pointer; padding:4px 6px; border-radius:6px; transition:all 0.2s; display:flex; align-items:center; }
+  .delete-btn .icon { width:0.95em; height:0.95em; }
   .delete-btn:hover { background:rgba(255,80,80,0.1); color:#e05555; }
   .empty-state { grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted); }
-  .empty-state span { font-size:3rem; display:block; margin-bottom:12px; opacity:0.5; }
+  .empty-state .icon { width:56px; height:56px; margin:0 auto 12px; opacity:0.5; }
 
   .progress-wrap { margin-bottom:30px; }
   .progress-label { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
+  .progress-label span { display:flex; align-items:center; gap:6px; }
+  .progress-label .icon { width:1em; height:1em; }
   .progress-track { height:8px; background:rgba(180,130,100,0.12); border-radius:10px; overflow:hidden; }
   .progress-fill { height:100%; border-radius:10px; background:linear-gradient(90deg, #E8896A, #C97BAF); transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
 
@@ -166,6 +183,40 @@
     font-size:0.88rem; z-index:9999; transition:transform 0.3s; box-shadow:0 4px 20px rgba(0,0,0,0.15);
   }
   .toast.show { transform:translateX(-50%) translateY(0); }
+
+  /* Comments */
+  .comments-section { border-top:1px solid var(--border); margin-top:12px; padding-top:10px; }
+  .comments-toggle {
+    background:none; border:none; color:var(--muted); font-size:0.78rem; cursor:pointer;
+    display:flex; align-items:center; gap:6px; padding:2px 0; width:100%;
+  }
+  .comments-toggle .icon { width:1em; height:1em; }
+  .comments-toggle:hover { color:var(--text); }
+  .comments-list { margin-top:8px; display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto; }
+  .comment-item { display:flex; align-items:flex-start; gap:6px; font-size:0.8rem; background:rgba(180,130,100,0.05); border-radius:8px; padding:6px 8px; }
+  .comment-who { flex-shrink:0; width:1em; height:1em; margin-top:2px; }
+  .comment-who.aaron { color:var(--aaron); }
+  .comment-who.andrea { color:var(--andrea); }
+  .comment-text { flex:1; line-height:1.35; word-break:break-word; }
+  .comment-delete { background:none; border:none; color:var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; opacity:0.5; }
+  .comment-delete .icon { width:0.85em; height:0.85em; }
+  .comment-delete:hover { opacity:1; color:#e05555; }
+  .no-comments { font-size:0.78rem; color:var(--muted); padding:4px 2px; }
+  .comment-form { display:flex; align-items:center; gap:6px; margin-top:8px; }
+  .who-toggle { display:flex; gap:4px; flex-shrink:0; }
+  .who-btn { width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted); opacity:0.5; transition:all 0.15s; }
+  .who-btn .icon { width:0.85em; height:0.85em; }
+  .who-btn.aaron.active { opacity:1; color:var(--aaron); border-color:var(--aaron); background:rgba(232,137,106,0.12); }
+  .who-btn.andrea.active { opacity:1; color:var(--andrea); border-color:var(--andrea); background:rgba(201,123,175,0.12); }
+  .comment-input {
+    flex:1; min-width:0; background:rgba(180,130,100,0.06); border:1px solid var(--border);
+    border-radius:16px; padding:6px 12px; color:var(--text); font-family:'DM Sans',sans-serif;
+    font-size:0.8rem; outline:none;
+  }
+  .comment-input:focus { border-color:rgba(180,130,100,0.5); }
+  .comment-send { width:28px; height:28px; border-radius:50%; border:none; background:var(--text); color:#fff; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; opacity:0.85; transition:opacity 0.15s; }
+  .comment-send .icon { width:0.8em; height:0.8em; }
+  .comment-send:hover { opacity:1; }
 
   @media(max-width:600px) {
     .upload-section { grid-template-columns:1fr; }
@@ -179,14 +230,14 @@
 
 <div id="loadingOverlay">
   <div class="spinner"></div>
-  <div class="loading-text">Cargando comidas... 🍽️</div>
+  <div class="loading-text">Cargando comidas...</div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <div class="wrapper">
   <header>
-    <span class="logo-emoji">🍽️</span>
+    <span class="icon-xl" id="logoIcon"></span>
     <h1>Aaron & Andrea</h1>
     <p class="subtitle">¿Quién come más rico este mes?</p>
   </header>
@@ -199,13 +250,13 @@
 
   <div class="scoreboard">
     <div class="player-card aaron">
-      <div class="player-name">🔥 Aaron</div>
+      <div class="player-name"><span class="icon" id="playerIconAaron"></span> Aaron</div>
       <div class="player-count" id="aaronCount">0</div>
       <div class="player-label">comidas subidas</div>
     </div>
     <div class="vs-bubble">VS</div>
     <div class="player-card andrea">
-      <div class="player-name">💖 Andrea</div>
+      <div class="player-name"><span class="icon" id="playerIconAndrea"></span> Andrea</div>
       <div class="player-count" id="andreaCount">0</div>
       <div class="player-label">comidas subidas</div>
     </div>
@@ -213,8 +264,8 @@
 
   <div class="progress-wrap">
     <div class="progress-label">
-      <span id="prog-aaron">🔥 Aaron 0</span>
-      <span id="prog-andrea">💖 Andrea 0</span>
+      <span id="prog-aaron"></span>
+      <span id="prog-andrea"></span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:50%"></div></div>
   </div>
@@ -223,31 +274,31 @@
 
   <div class="upload-section">
     <div class="upload-card aaron">
-      <h3>🔥 Subir comida — Aaron</h3>
-      <input class="caption-input" id="aaronCaption" placeholder="¿Qué comiste? (ej: Tacos 🌮)" />
+      <h3><span class="icon" id="uploadIconAaron"></span> Subir comida — Aaron</h3>
+      <input class="caption-input" id="aaronCaption" placeholder="¿Qué comiste? (ej: Tacos)" />
       <div class="drop-zone" id="aaronDrop">
         <input type="file" accept="image/*" id="aaronFile" onchange="previewImage('aaron')" />
-        <span class="drop-icon">📸</span>
+        <span class="drop-icon" id="dropIconAaron"></span>
         <div class="drop-text">Toca para subir foto</div>
       </div>
       <img class="preview-img" id="aaronPreview" />
-      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')">Publicar 🔥</button>
+      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')"><span class="icon"></span><span id="aaronBtnIcon" class="icon"></span> Publicar</button>
     </div>
     <div class="upload-card andrea">
-      <h3>💖 Subir comida — Andrea</h3>
-      <input class="caption-input" id="andreaCaption" placeholder="¿Qué comiste? (ej: Ceviche 🍋)" />
+      <h3><span class="icon" id="uploadIconAndrea"></span> Subir comida — Andrea</h3>
+      <input class="caption-input" id="andreaCaption" placeholder="¿Qué comiste? (ej: Ceviche)" />
       <div class="drop-zone" id="andreaDrop">
         <input type="file" accept="image/*" id="andreaFile" onchange="previewImage('andrea')" />
-        <span class="drop-icon">📸</span>
+        <span class="drop-icon" id="dropIconAndrea"></span>
         <div class="drop-text">Toca para subir foto</div>
       </div>
       <img class="preview-img" id="andreaPreview" />
-      <button class="btn btn-andrea" id="andreaBtn" onclick="addPost('andrea')">Publicar 💖</button>
+      <button class="btn btn-andrea" id="andreaBtn" onclick="addPost('andrea')"><span id="andreaBtnIcon" class="icon"></span> Publicar</button>
     </div>
   </div>
 
   <div class="gallery-header">
-    <h2>📸 Galería del mes</h2>
+    <h2><span class="icon" id="galleryIcon"></span> Galería del mes</h2>
     <div class="filter-tabs">
       <button class="tab active all" onclick="setFilter('all',this)">Todos</button>
       <button class="tab" onclick="setFilter('aaron',this)">Aaron</button>
@@ -262,10 +313,29 @@ const SUPABASE_URL = 'https://ffijodakfqfyuvjocklk.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmaWpvZGFrZnFmeXV2am9ja2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI0OTk5MjIsImV4cCI6MjA4ODA3NTkyMn0.8anWKq0LHwIo1ZdacvcasK-eJUo_StPaIChF1sO4aP4';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// ---------- SVG ICONS (replace emojis) ----------
+const ICONS = {
+  plate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/></svg>`,
+  flame: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c-.4 3.3-2.2 4.8-3.8 6.6C7.1 10.2 6 12.1 6 14.3a6 6 0 0 0 12 0c0-2.1-1-3.7-2.1-5.2.2 1.6-.4 2.6-1.1 3.1-.1-2.1-1-3.3-2.1-4.7-1-1.3-.7-3.7-.2-5.5z"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21S3.9 15.9 3.9 9.8C3.9 6.9 6.1 5 8.6 5c1.7 0 3 .9 3.4 2.1C12.4 5.9 13.7 5 15.4 5c2.5 0 4.7 1.9 4.7 4.8C20.1 15.9 12 21 12 21z"/></svg>`,
+  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3.2l1.6-2.2h6.4l1.6 2.2H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>`,
+  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M16 3v4M8 3v4M3.5 10h17"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.3h5V7M6.5 7l1 13h9l1-13"/></svg>`,
+  crown: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8.5l4 2.8 5-6.3 5 6.3 4-2.8-1.8 9.7H4.8L3 8.5zM4.8 20.2h14.4v1.6H4.8z"/></svg>`,
+  handshake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12l3.7-3.7 3.6 2.7 3.6-2.7 3.6 3.7"/><path d="M6 15l2.7 2.7 2.6-2.7M13.3 15l2.6 2.7 2.7-2.7"/></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12.2L20.5 4l-6 17-3.4-7.1L3 12.2z"/></svg>`,
+  comment: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12H8.5L4 20.5z"/></svg>`,
+  photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 3.5 3.5L17.5 10 20.5 13"/></svg>`,
+};
+function icon(name) { return ICONS[name] || ''; }
+
 const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 let currentDate = new Date();
 let currentFilter = 'all';
 let allPosts = [];
+let commentsByPost = {};
+let commentDraftWho = {};
+let openComments = {};
 let tempFiles = { aaron: null, andrea: null };
 
 const monthKey = () => `${currentDate.getFullYear()}-${currentDate.getMonth()}`;
@@ -302,11 +372,12 @@ function previewImage(who) {
 async function addPost(who) {
   const caption = document.getElementById(who + 'Caption').value.trim();
   const file = tempFiles[who];
-  if (!caption && !file) { showToast('Escribe qué comiste o sube una foto 🍽️'); return; }
+  if (!caption && !file) { showToast('Escribe qué comiste o sube una foto'); return; }
 
   const btn = document.getElementById(who + 'Btn');
   btn.disabled = true;
-  btn.textContent = 'Subiendo... ⏳';
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = 'Subiendo...';
 
   try {
     let img_url = null;
@@ -320,21 +391,21 @@ async function addPost(who) {
     }
 
     const dateLabel = new Date().toLocaleDateString('es-PE', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
-    const { error: insErr } = await sb.from('posts').insert([{ who, caption: caption || '¡Delicioso! 😋', img_url, month_key: monthKey(), date_label: dateLabel }]);
+    const { error: insErr } = await sb.from('posts').insert([{ who, caption: caption || '¡Delicioso!', img_url, month_key: monthKey(), date_label: dateLabel }]);
     if (insErr) throw insErr;
 
     document.getElementById(who + 'Caption').value = '';
     document.getElementById(who + 'File').value = '';
     document.getElementById(who + 'Preview').style.display = 'none';
     tempFiles[who] = null;
-    showToast(who === 'aaron' ? '¡Aaron publicó su comida! 🔥' : '¡Andrea publicó su comida! 💖');
+    showToast(who === 'aaron' ? '¡Aaron publicó su comida!' : '¡Andrea publicó su comida!');
     await loadPosts();
   } catch (err) {
     console.error(err);
-    showToast('Error al publicar. Intenta de nuevo 😅');
+    showToast('Error al publicar. Intenta de nuevo');
   } finally {
     btn.disabled = false;
-    btn.textContent = who === 'aaron' ? 'Publicar 🔥' : 'Publicar 💖';
+    btn.innerHTML = originalHTML;
   }
 }
 
@@ -346,9 +417,64 @@ async function deletePost(id, imgUrl) {
       if (parts[1]) await sb.storage.from('food-photos').remove([parts[1]]);
     }
     await sb.from('posts').delete().eq('id', id);
-    showToast('Publicación eliminada 🗑️');
+    showToast('Publicación eliminada');
     await loadPosts();
-  } catch (err) { console.error(err); showToast('Error al eliminar 😅'); }
+  } catch (err) { console.error(err); showToast('Error al eliminar'); }
+}
+
+async function loadComments() {
+  if (allPosts.length === 0) { commentsByPost = {}; return; }
+  const ids = allPosts.map(p => p.id);
+  try {
+    const { data, error } = await sb.from('comments').select('*').in('post_id', ids).order('id', { ascending: true });
+    if (error) throw error;
+    commentsByPost = {};
+    (data || []).forEach(c => {
+      if (!commentsByPost[c.post_id]) commentsByPost[c.post_id] = [];
+      commentsByPost[c.post_id].push(c);
+    });
+  } catch (err) {
+    console.error(err);
+    // if the comments table doesn't exist yet, fail silently so the rest of the app still works
+    commentsByPost = {};
+  }
+}
+
+function setCommentWho(postId, who) {
+  commentDraftWho[postId] = who;
+  renderGallery();
+}
+
+function toggleComments(postId) {
+  openComments[postId] = !openComments[postId];
+  renderGallery();
+}
+
+async function addComment(postId) {
+  const input = document.getElementById('commentInput-' + postId);
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  const who = commentDraftWho[postId] || 'aaron';
+  try {
+    const { error } = await sb.from('comments').insert([{ post_id: postId, who, comment_text: text }]);
+    if (error) throw error;
+    openComments[postId] = true;
+    await loadPosts();
+    const freshInput = document.getElementById('commentInput-' + postId);
+    if (freshInput) freshInput.focus();
+  } catch (err) {
+    console.error(err);
+    showToast('Error al comentar');
+  }
+}
+
+async function deleteComment(commentId, postId) {
+  try {
+    await sb.from('comments').delete().eq('id', commentId);
+    openComments[postId] = true;
+    await loadPosts();
+  } catch (err) { console.error(err); showToast('Error al eliminar comentario'); }
 }
 
 async function loadPosts() {
@@ -357,10 +483,11 @@ async function loadPosts() {
     const { data, error } = await sb.from('posts').select('*').eq('month_key', monthKey()).order('id', { ascending: false });
     if (error) throw error;
     allPosts = data || [];
+    await loadComments();
     render();
   } catch (err) {
     console.error(err);
-    showToast('Error cargando datos 😅');
+    showToast('Error cargando datos');
   } finally {
     setLoading(false);
   }
@@ -373,6 +500,19 @@ function setFilter(f, el) {
   renderGallery();
 }
 
+function renderStaticIcons() {
+  document.getElementById('logoIcon').innerHTML = icon('plate');
+  document.getElementById('playerIconAaron').innerHTML = icon('flame');
+  document.getElementById('playerIconAndrea').innerHTML = icon('heart');
+  document.getElementById('uploadIconAaron').innerHTML = icon('flame');
+  document.getElementById('uploadIconAndrea').innerHTML = icon('heart');
+  document.getElementById('dropIconAaron').innerHTML = icon('camera');
+  document.getElementById('dropIconAndrea').innerHTML = icon('camera');
+  document.getElementById('aaronBtnIcon').innerHTML = icon('flame');
+  document.getElementById('andreaBtnIcon').innerHTML = icon('heart');
+  document.getElementById('galleryIcon').innerHTML = icon('photo');
+}
+
 function render() {
   const d = currentDate;
   document.getElementById('monthLabel').textContent = `${MONTHS_ES[d.getMonth()]} ${d.getFullYear()}`;
@@ -382,8 +522,8 @@ function render() {
 
   document.getElementById('aaronCount').textContent = aaronN;
   document.getElementById('andreaCount').textContent = andreaN;
-  document.getElementById('prog-aaron').textContent = `🔥 Aaron ${aaronN}`;
-  document.getElementById('prog-andrea').textContent = `💖 Andrea ${andreaN}`;
+  document.getElementById('prog-aaron').innerHTML = `<span class="icon">${icon('flame')}</span> Aaron ${aaronN}`;
+  document.getElementById('prog-andrea').innerHTML = `<span class="icon">${icon('heart')}</span> Andrea ${andreaN}`;
 
   const pct = total === 0 ? 50 : (aaronN / total) * 100;
   document.getElementById('progressFill').style.width = pct + '%';
@@ -391,11 +531,52 @@ function render() {
   const banner = document.getElementById('winnerBanner');
   banner.className = 'winner-banner';
   if (total > 0) {
-    if (aaronN > andreaN) { banner.innerHTML = `🔥 ¡Aaron lidera con ${aaronN} comidas este mes! ¡Qué hambre! 😤`; banner.className = 'winner-banner show aaron'; }
-    else if (andreaN > aaronN) { banner.innerHTML = `💖 ¡Andrea lidera con ${andreaN} comidas este mes! ¡Foodie queen! 👑`; banner.className = 'winner-banner show andrea'; }
-    else { banner.innerHTML = `🤝 ¡Están empatados con ${aaronN} comidas cada uno! ¡Qué pareja! 💑`; banner.className = 'winner-banner show tie'; }
+    if (aaronN > andreaN) {
+      banner.innerHTML = `<span class="icon">${icon('flame')}</span> ¡Aaron lidera con ${aaronN} comidas este mes!`;
+      banner.className = 'winner-banner show aaron';
+    } else if (andreaN > aaronN) {
+      banner.innerHTML = `<span class="icon">${icon('crown')}</span> ¡Andrea lidera con ${andreaN} comidas este mes!`;
+      banner.className = 'winner-banner show andrea';
+    } else {
+      banner.innerHTML = `<span class="icon">${icon('handshake')}</span> ¡Están empatados con ${aaronN} comidas cada uno!`;
+      banner.className = 'winner-banner show tie';
+    }
   }
+  renderStaticIcons();
   renderGallery();
+}
+
+function renderCommentsHTML(p) {
+  const list = commentsByPost[p.id] || [];
+  const isOpen = !!openComments[p.id];
+  const who = commentDraftWho[p.id] || 'aaron';
+  return `
+    <div class="comments-section">
+      <button class="comments-toggle" onclick="toggleComments(${p.id})">
+        <span class="icon">${icon('comment')}</span>
+        ${list.length} comentario${list.length === 1 ? '' : 's'} ${isOpen ? '▲' : '▼'}
+      </button>
+      ${isOpen ? `
+        <div class="comments-list">
+          ${list.length ? list.map(c => `
+            <div class="comment-item">
+              <span class="comment-who ${c.who}">${icon(c.who === 'aaron' ? 'flame' : 'heart')}</span>
+              <span class="comment-text">${escHtml(c.comment_text)}</span>
+              <button class="comment-delete" onclick="deleteComment(${c.id}, ${p.id})">${icon('trash')}</button>
+            </div>
+          `).join('') : `<div class="no-comments">Sin comentarios aún</div>`}
+        </div>
+        <div class="comment-form">
+          <div class="who-toggle">
+            <button type="button" class="who-btn aaron ${who === 'aaron' ? 'active' : ''}" onclick="setCommentWho(${p.id},'aaron')">${icon('flame')}</button>
+            <button type="button" class="who-btn andrea ${who === 'andrea' ? 'active' : ''}" onclick="setCommentWho(${p.id},'andrea')">${icon('heart')}</button>
+          </div>
+          <input type="text" class="comment-input" id="commentInput-${p.id}" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter'){addComment(${p.id});}">
+          <button class="comment-send" onclick="addComment(${p.id})">${icon('send')}</button>
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
 function renderGallery() {
@@ -403,20 +584,21 @@ function renderGallery() {
   const gallery = document.getElementById('gallery');
   if (filtered.length === 0) {
     const name = currentFilter === 'aaron' ? 'Aaron' : 'Andrea';
-    gallery.innerHTML = `<div class="empty-state"><span>🍽️</span><p>${currentFilter === 'all' ? 'Aún no hay fotos este mes. ¡Suban su primera comida!' : `${name} no ha subido comidas este mes.`}</p></div>`;
+    gallery.innerHTML = `<div class="empty-state"><span class="icon">${icon('plate')}</span><p>${currentFilter === 'all' ? 'Aún no hay fotos este mes. ¡Suban su primera comida!' : `${name} no ha subido comidas este mes.`}</p></div>`;
     return;
   }
   gallery.innerHTML = filtered.map((p, i) => `
     <div class="post-card ${p.who}" style="animation-delay:${i*0.06}s">
       <div class="post-accent"></div>
-      ${p.img_url ? `<img class="post-img" src="${p.img_url}" alt="comida" loading="lazy">` : `<div class="post-img-placeholder">🍽️</div>`}
+      ${p.img_url ? `<img class="post-img" src="${p.img_url}" alt="comida" loading="lazy">` : `<div class="post-img-placeholder"><span class="icon">${icon('plate')}</span></div>`}
       <div class="post-body">
-        <div class="post-owner">${p.who === 'aaron' ? '🔥 Aaron' : '💖 Andrea'}</div>
+        <div class="post-owner"><span class="icon">${icon(p.who === 'aaron' ? 'flame' : 'heart')}</span>${p.who === 'aaron' ? 'Aaron' : 'Andrea'}</div>
         <div class="post-caption">${escHtml(p.caption)}</div>
         <div class="post-footer">
-          <span class="post-date">📅 ${p.date_label}</span>
-          <button class="delete-btn" onclick="deletePost(${p.id}, '${(p.img_url||'').replace(/'/g,"\\'")}')">✕</button>
+          <span class="post-date"><span class="icon">${icon('calendar')}</span>${p.date_label}</span>
+          <button class="delete-btn" onclick="deletePost(${p.id}, '${(p.img_url||'').replace(/'/g,"\\'")}')"><span class="icon">${icon('trash')}</span></button>
         </div>
+        ${renderCommentsHTML(p)}
       </div>
     </div>
   `).join('');
@@ -443,11 +625,13 @@ function escHtml(s) {
   });
 });
 
-// Realtime: si el otro sube algo, se actualiza automático
+// Realtime: si el otro sube algo o comenta, se actualiza automático
 sb.channel('posts-realtime')
   .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => { loadPosts(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, () => { loadPosts(); })
   .subscribe();
 
+renderStaticIcons();
 loadPosts();
 </script>
 </body>
