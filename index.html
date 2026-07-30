@@ -38,9 +38,8 @@
   .loading-text { color:var(--muted); font-size:0.9rem; }
 
   header { text-align:center; padding:40px 0 30px; }
-  .icon-xl { width:56px; height:56px; display:block; margin:0 auto; color:var(--gold); animation:float 3s ease-in-out infinite; }
+  .icon-xl { width:56px; height:56px; display:block; margin:0 auto; color:var(--gold); }
   .icon-xl svg { width:100%; height:100%; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
   h1 {
     font-family:'Playfair Display',serif; font-size:clamp(2.2rem,6vw,3.8rem); font-weight:900; line-height:1.1;
     background:linear-gradient(135deg, var(--aaron), var(--gold), var(--andrea));
@@ -48,9 +47,19 @@
   }
   .subtitle { color:var(--muted); font-size:0.95rem; letter-spacing:0.05em; }
 
-  /* generic icon helper */
+  /* generic icon helper (used for non-identity icons: camera, calendar, trash, etc) */
   .icon { display:inline-flex; align-items:center; justify-content:center; width:1em; height:1em; vertical-align:-0.15em; }
   .icon svg { width:100%; height:100%; }
+
+  /* Modern initials avatar — replaces the old fire/heart identity icons everywhere */
+  .avatar-badge {
+    display:inline-flex; align-items:center; justify-content:center; border-radius:50%;
+    font-weight:700; color:#fff; flex-shrink:0; width:1.7em; height:1.7em; font-size:0.58em;
+    letter-spacing:-0.02em; vertical-align:middle;
+  }
+  .avatar-badge.aaron { background:linear-gradient(135deg, var(--aaron), var(--gold)); }
+  .avatar-badge.andrea { background:linear-gradient(135deg, var(--andrea), #e0a5d0); }
+  .avatar-badge.sm { width:1.5em; height:1.5em; font-size:0.56em; }
 
   .month-bar {
     display:flex; align-items:center; justify-content:center; gap:16px; margin:28px 0 36px;
@@ -72,7 +81,6 @@
   .player-card.andrea::before { background:linear-gradient(90deg, var(--andrea), #e0a5d0); }
   .player-card:hover { transform:translateY(-4px); }
   .player-name { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:8px; }
-  .player-name .icon { width:1.1em; height:1.1em; }
   .player-card.aaron .player-name { color:var(--aaron); }
   .player-card.andrea .player-name { color:var(--andrea); }
   .player-count { font-size:3.5rem; font-weight:300; line-height:1; margin:8px 0; }
@@ -87,10 +95,8 @@
     text-align:center; padding:14px 20px; border-radius:14px; margin-bottom:30px;
     font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700;
     display:none; align-items:center; justify-content:center; gap:10px;
-    animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
   }
   .winner-banner .icon { width:1.3em; height:1.3em; flex-shrink:0; }
-  @keyframes popIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
   .winner-banner.show { display:flex; }
   .winner-banner.aaron { background:rgba(232,137,106,0.12); border:1px solid rgba(232,137,106,0.35); color:#B5603A; }
   .winner-banner.andrea { background:rgba(201,123,175,0.12); border:1px solid rgba(201,123,175,0.35); color:#8A4A78; }
@@ -119,13 +125,15 @@
   .upload-card.aaron .drop-zone:hover, .upload-card.aaron .drop-zone.drag-over { border-color:var(--aaron); }
   .upload-card.andrea .drop-zone:hover, .upload-card.andrea .drop-zone.drag-over { border-color:var(--andrea); }
   .drop-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .drop-icon { width:22px; height:22px; margin:0 auto 6px; color:var(--muted); }
-  .drop-icon svg { width:100%; height:100%; }
+  /* FIX: this was a <span> (inline by default) so width/height were being ignored by the
+     browser and the raw <svg> fell back to its default intrinsic size (~300x150px) —
+     that's why the camera looked huge. display:block makes the sizing actually apply. */
+  .drop-icon { display:block; width:18px; height:18px; margin:0 auto 6px; color:var(--muted); }
+  .drop-icon svg { display:block; width:100%; height:100%; }
   .drop-text { font-size:0.82rem; color:var(--muted); }
   .preview-img { width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; display:none; }
 
   .btn { width:100%; padding:11px; border-radius:12px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
-  .btn .icon { width:1.1em; height:1.1em; }
   .btn-aaron { background:linear-gradient(135deg, #E8896A, #F2B48A); color:#fff; }
   .btn-andrea { background:linear-gradient(135deg, #C97BAF, #E0A5D0); color:#fff; }
   .btn:hover { transform:translateY(-2px); filter:brightness(1.1); }
@@ -145,10 +153,7 @@
   .post-card {
     background:var(--card); border-radius:18px; overflow:hidden;
     border:1px solid var(--border); box-shadow:0 3px 16px rgba(180,130,100,0.10);
-    animation:fadeUp 0.4s ease both; transition:transform 0.2s;
   }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-  .post-card:hover { transform:translateY(-4px); }
   .post-card .post-accent { height:3px; }
   .post-card.aaron .post-accent { background:linear-gradient(90deg, #E8896A, #F2C572); }
   .post-card.andrea .post-accent { background:linear-gradient(90deg, #C97BAF, #E0A5D0); }
@@ -156,24 +161,22 @@
   .post-img-placeholder { width:100%; height:180px; display:flex; align-items:center; justify-content:center; background:rgba(180,130,100,0.05); color:var(--muted); }
   .post-img-placeholder .icon { width:44px; height:44px; }
   .post-body { padding:14px; }
-  .post-owner { font-size:0.75rem; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; display:flex; align-items:center; gap:6px; }
-  .post-owner .icon { width:1.1em; height:1.1em; }
+  .post-owner { font-size:0.75rem; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
   .post-card.aaron .post-owner { color:#B5603A; }
   .post-card.andrea .post-owner { color:#8A4A78; }
-  .post-caption { font-size:0.88rem; color:var(--text); line-height:1.4; margin-bottom:8px; }
+  .post-caption { font-size:0.88rem; color:var(--text); line-height:1.4; margin-bottom:10px; }
   .post-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
   .post-date { font-size:0.75rem; color:var(--muted); display:flex; align-items:center; gap:5px; }
   .post-date .icon { width:1em; height:1em; }
-  .delete-btn { background:none; border:none; color:var(--muted); cursor:pointer; padding:4px 6px; border-radius:6px; transition:all 0.2s; display:flex; align-items:center; }
+  .delete-btn { background:none; border:none; color:var(--muted); cursor:pointer; padding:4px 6px; border-radius:6px; transition:all 0.2s; display:flex; align-items:center; opacity:0.7; }
   .delete-btn .icon { width:0.95em; height:0.95em; }
-  .delete-btn:hover { background:rgba(255,80,80,0.1); color:#e05555; }
+  .delete-btn:hover { background:rgba(255,80,80,0.1); color:#e05555; opacity:1; }
   .empty-state { grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted); }
   .empty-state .icon { width:56px; height:56px; margin:0 auto 12px; opacity:0.5; }
 
   .progress-wrap { margin-bottom:30px; }
   .progress-label { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
   .progress-label span { display:flex; align-items:center; gap:6px; }
-  .progress-label .icon { width:1em; height:1em; }
   .progress-track { height:8px; background:rgba(180,130,100,0.12); border-radius:10px; overflow:hidden; }
   .progress-fill { height:100%; border-radius:10px; background:linear-gradient(90deg, #E8896A, #C97BAF); transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
 
@@ -184,21 +187,37 @@
   }
   .toast.show { transform:translateX(-50%) translateY(0); }
 
-  /* Likes */
-  .likes-row { display:flex; align-items:center; gap:8px; margin:2px 0 10px; }
-  .like-btn {
-    width:28px; height:28px; border-radius:50%; border:1px solid var(--border); background:none;
-    cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted);
-    opacity:0.55; transition:all 0.15s; flex-shrink:0;
+  /* Reactions: like / dislike / add-your-own-emoji */
+  .reactions-row { display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+  .reaction-badges { display:flex; gap:8px; flex-wrap:wrap; }
+  .reaction-badge {
+    display:flex; align-items:center; gap:5px; background:rgba(180,130,100,0.06);
+    border:1px solid var(--border); border-radius:20px; padding:3px 10px 3px 3px;
+    cursor:pointer; font-size:0.85rem; color:var(--text); transition:background 0.15s;
   }
-  .like-btn svg { width:14px; height:14px; }
-  .like-btn:hover { opacity:0.9; transform:scale(1.08); }
-  .like-btn.aaron.active { opacity:1; color:var(--aaron); border-color:var(--aaron); background:rgba(232,137,106,0.14); }
-  .like-btn.andrea.active { opacity:1; color:var(--andrea); border-color:var(--andrea); background:rgba(201,123,175,0.14); }
-  .like-count { font-size:0.78rem; color:var(--muted); }
+  .reaction-badge:hover { background:rgba(180,130,100,0.13); }
+  .reaction-emoji { line-height:1; min-width:1em; text-align:center; }
+  .reaction-picker { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .reaction-quick {
+    width:28px; height:28px; border-radius:50%; border:1px solid var(--border); background:none;
+    cursor:pointer; font-size:0.85rem; display:flex; align-items:center; justify-content:center;
+    opacity:0.65; transition:all 0.15s;
+  }
+  .reaction-quick:hover { opacity:1; transform:scale(1.08); }
+  .reaction-quick.active { opacity:1; background:rgba(242,197,114,0.2); border-color:var(--gold); }
+  .reaction-add {
+    width:28px; height:28px; border-radius:50%; border:1px dashed var(--border); background:none;
+    cursor:pointer; color:var(--muted); font-size:1rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; transition:all 0.15s;
+  }
+  .reaction-add:hover { color:var(--text); border-color:var(--muted); }
+  .reaction-emoji-input {
+    width:56px; background:rgba(180,130,100,0.06); border:1px solid var(--border);
+    border-radius:16px; padding:5px 8px; font-size:0.9rem; outline:none; text-align:center;
+  }
 
   /* Comments */
-  .comments-section { border-top:1px solid var(--border); margin-top:12px; padding-top:10px; }
+  .comments-section { border-top:1px solid var(--border); margin-top:10px; padding-top:10px; }
   .comments-toggle {
     background:none; border:none; color:var(--muted); font-size:0.78rem; cursor:pointer;
     display:flex; align-items:center; gap:6px; padding:2px 0; width:100%;
@@ -207,23 +226,24 @@
   .comments-toggle:hover { color:var(--text); }
   .comments-list { margin-top:8px; display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto; }
   .comment-item { display:flex; align-items:flex-start; gap:6px; font-size:0.8rem; background:rgba(180,130,100,0.05); border-radius:8px; padding:6px 8px; }
-  .comment-who { flex-shrink:0; width:1em; height:1em; margin-top:2px; }
-  .comment-who.aaron { color:var(--aaron); }
-  .comment-who.andrea { color:var(--andrea); }
-  .comment-author { font-weight:600; margin-right:3px; white-space:nowrap; }
+  .comment-author { font-weight:600; margin-right:2px; white-space:nowrap; }
   .comment-item.aaron .comment-author { color:var(--aaron); }
   .comment-item.andrea .comment-author { color:var(--andrea); }
-  .comment-text { flex:1; line-height:1.35; word-break:break-word; }
-  .comment-delete { background:none; border:none; color:var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; opacity:0.5; }
-  .comment-delete .icon { width:0.85em; height:0.85em; }
+  .comment-text { flex:1; line-height:1.35; word-break:break-word; padding-top:1px; }
+  .comment-delete { background:none; border:none; color:var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; opacity:0.7; padding:2px; }
+  .comment-delete .icon { width:0.9em; height:0.9em; }
   .comment-delete:hover { opacity:1; color:#e05555; }
   .no-comments { font-size:0.78rem; color:var(--muted); padding:4px 2px; }
   .comment-form { display:flex; align-items:center; gap:6px; margin-top:8px; }
   .who-toggle { display:flex; gap:4px; flex-shrink:0; }
-  .who-btn { width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted); opacity:0.5; transition:all 0.15s; }
-  .who-btn .icon { width:0.85em; height:0.85em; }
-  .who-btn.aaron.active { opacity:1; color:var(--aaron); border-color:var(--aaron); background:rgba(232,137,106,0.12); }
-  .who-btn.andrea.active { opacity:1; color:var(--andrea); border-color:var(--andrea); background:rgba(201,123,175,0.12); }
+  .who-btn {
+    width:24px; height:24px; border-radius:50%; border:2px solid transparent; padding:0;
+    background:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    opacity:0.5; transition:all 0.15s;
+  }
+  .who-btn .avatar-badge { width:100%; height:100%; font-size:0.56rem; }
+  .who-btn.aaron.active { opacity:1; border-color:var(--aaron); }
+  .who-btn.andrea.active { opacity:1; border-color:var(--andrea); }
   .comment-input {
     flex:1; min-width:0; background:rgba(180,130,100,0.06); border:1px solid var(--border);
     border-radius:16px; padding:6px 12px; color:var(--text); font-family:'DM Sans',sans-serif;
@@ -266,13 +286,13 @@
 
   <div class="scoreboard">
     <div class="player-card aaron">
-      <div class="player-name"><span class="icon" id="playerIconAaron"></span> Aaron</div>
+      <div class="player-name"><span class="avatar-badge aaron">AR</span> Aaron</div>
       <div class="player-count" id="aaronCount">0</div>
       <div class="player-label">comidas subidas</div>
     </div>
     <div class="vs-bubble">VS</div>
     <div class="player-card andrea">
-      <div class="player-name"><span class="icon" id="playerIconAndrea"></span> Andrea</div>
+      <div class="player-name"><span class="avatar-badge andrea">AN</span> Andrea</div>
       <div class="player-count" id="andreaCount">0</div>
       <div class="player-label">comidas subidas</div>
     </div>
@@ -290,7 +310,7 @@
 
   <div class="upload-section">
     <div class="upload-card aaron">
-      <h3><span class="icon" id="uploadIconAaron"></span> Subir comida — Aaron</h3>
+      <h3><span class="avatar-badge aaron sm">AR</span> Subir comida — Aaron</h3>
       <input class="caption-input" id="aaronCaption" placeholder="¿Qué comiste? (ej: Tacos)" />
       <div class="drop-zone" id="aaronDrop">
         <input type="file" accept="image/*" id="aaronFile" onchange="previewImage('aaron')" />
@@ -298,10 +318,10 @@
         <div class="drop-text">Toca para subir foto</div>
       </div>
       <img class="preview-img" id="aaronPreview" />
-      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')"><span id="aaronBtnIcon" class="icon"></span> Publicar</button>
+      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')"><span class="avatar-badge aaron sm">AR</span> Publicar</button>
     </div>
     <div class="upload-card andrea">
-      <h3><span class="icon" id="uploadIconAndrea"></span> Subir comida — Andrea</h3>
+      <h3><span class="avatar-badge andrea sm">AN</span> Subir comida — Andrea</h3>
       <input class="caption-input" id="andreaCaption" placeholder="¿Qué comiste? (ej: Ceviche)" />
       <div class="drop-zone" id="andreaDrop">
         <input type="file" accept="image/*" id="andreaFile" onchange="previewImage('andrea')" />
@@ -309,7 +329,7 @@
         <div class="drop-text">Toca para subir foto</div>
       </div>
       <img class="preview-img" id="andreaPreview" />
-      <button class="btn btn-andrea" id="andreaBtn" onclick="addPost('andrea')"><span id="andreaBtnIcon" class="icon"></span> Publicar</button>
+      <button class="btn btn-andrea" id="andreaBtn" onclick="addPost('andrea')"><span class="avatar-badge andrea sm">AN</span> Publicar</button>
     </div>
   </div>
 
@@ -329,11 +349,9 @@ const SUPABASE_URL = 'https://ffijodakfqfyuvjocklk.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmaWpvZGFrZnFmeXV2am9ja2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI0OTk5MjIsImV4cCI6MjA4ODA3NTkyMn0.8anWKq0LHwIo1ZdacvcasK-eJUo_StPaIChF1sO4aP4';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ---------- SVG ICONS (replace emojis) ----------
+// ---------- SVG ICONS (non-identity icons only — fire/heart were removed) ----------
 const ICONS = {
   plate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/></svg>`,
-  flame: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c-.4 3.3-2.2 4.8-3.8 6.6C7.1 10.2 6 12.1 6 14.3a6 6 0 0 0 12 0c0-2.1-1-3.7-2.1-5.2.2 1.6-.4 2.6-1.1 3.1-.1-2.1-1-3.3-2.1-4.7-1-1.3-.7-3.7-.2-5.5z"/></svg>`,
-  heart: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21S3.9 15.9 3.9 9.8C3.9 6.9 6.1 5 8.6 5c1.7 0 3 .9 3.4 2.1C12.4 5.9 13.7 5 15.4 5c2.5 0 4.7 1.9 4.7 4.8C20.1 15.9 12 21 12 21z"/></svg>`,
   camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3.2l1.6-2.2h6.4l1.6 2.2H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>`,
   calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M16 3v4M8 3v4M3.5 10h17"/></svg>`,
   trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.3h5V7M6.5 7l1 13h9l1-13"/></svg>`,
@@ -344,18 +362,25 @@ const ICONS = {
   photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 3.5 3.5L17.5 10 20.5 13"/></svg>`,
 };
 function icon(name) { return ICONS[name] || ''; }
+function avatarBadge(who, size) {
+  const label = who === 'aaron' ? 'AR' : 'AN';
+  return `<span class="avatar-badge ${who}${size ? ' ' + size : ''}">${label}</span>`;
+}
 
 const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 let currentDate = new Date();
 let currentFilter = 'all';
 let allPosts = [];
 let commentsByPost = {};
-let likesByPost = {};
+let reactionsByPost = {};
 let commentDraftWho = {};
+let reactionDraftWho = {};
 let openComments = {};
+let openReactionInput = {};
 let tempFiles = { aaron: null, andrea: null };
 
 const monthKey = () => `${currentDate.getFullYear()}-${currentDate.getMonth()}`;
+const findPost = id => allPosts.find(p => p.id == id);
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -433,7 +458,8 @@ async function deletePost(id, imgUrl) {
       const parts = imgUrl.split('/food-photos/');
       if (parts[1]) await sb.storage.from('food-photos').remove([parts[1]]);
     }
-    await sb.from('posts').delete().eq('id', id);
+    const { error } = await sb.from('posts').delete().eq('id', id);
+    if (error) throw error;
     showToast('Publicación eliminada');
     await loadPosts();
   } catch (err) { console.error(err); showToast('Error al eliminar'); }
@@ -452,41 +478,53 @@ async function loadComments() {
     });
   } catch (err) {
     console.error(err);
-    // if the comments table doesn't exist yet, fail silently so the rest of the app still works
     commentsByPost = {};
   }
 }
 
-async function loadLikes() {
-  if (allPosts.length === 0) { likesByPost = {}; return; }
+async function loadReactions() {
+  if (allPosts.length === 0) { reactionsByPost = {}; return; }
   const ids = allPosts.map(p => p.id);
   try {
-    const { data, error } = await sb.from('likes').select('*').in('post_id', ids);
+    const { data, error } = await sb.from('reactions').select('*').in('post_id', ids);
     if (error) throw error;
-    likesByPost = {};
-    (data || []).forEach(l => {
-      if (!likesByPost[l.post_id]) likesByPost[l.post_id] = [];
-      likesByPost[l.post_id].push(l);
+    reactionsByPost = {};
+    (data || []).forEach(r => {
+      if (!reactionsByPost[r.post_id]) reactionsByPost[r.post_id] = [];
+      reactionsByPost[r.post_id].push(r);
     });
   } catch (err) {
     console.error(err);
-    // if the likes table doesn't exist yet, fail silently so the rest of the app still works
-    likesByPost = {};
+    reactionsByPost = {};
   }
+}
+
+// ---------------------------------------------------------------------------
+// Targeted DOM updates: comments/reactions never rebuild the whole gallery,
+// so nothing "jumps" or re-flashes when you like or open a comment.
+// ---------------------------------------------------------------------------
+
+function updateCommentsDOM(postId) {
+  const el = document.getElementById('comments-' + postId);
+  const p = findPost(postId);
+  if (el && p) el.innerHTML = renderCommentsInner(p);
+}
+
+function updateReactionsDOM(postId) {
+  const el = document.getElementById('reactions-' + postId);
+  const p = findPost(postId);
+  if (el && p) el.innerHTML = renderReactionsInner(p);
 }
 
 function setCommentWho(postId, who) {
   commentDraftWho[postId] = who;
-  renderGallery();
+  updateCommentsDOM(postId);
 }
 
 function toggleComments(postId) {
   openComments[postId] = !openComments[postId];
-  renderGallery();
+  updateCommentsDOM(postId);
 }
-
-// ---- Actions below update local state + re-render the gallery only.
-// No full-page overlay, no scroll jump — feels instant.
 
 async function addComment(postId) {
   const input = document.getElementById('commentInput-' + postId);
@@ -523,35 +561,69 @@ async function refreshComments(postId) {
     const { data, error } = await sb.from('comments').select('*').eq('post_id', postId).order('id', { ascending: true });
     if (error) throw error;
     commentsByPost[postId] = data || [];
-    renderGallery();
+    updateCommentsDOM(postId);
   } catch (err) {
     console.error(err);
   }
 }
 
-async function toggleLike(postId, who) {
-  const existing = (likesByPost[postId] || []).find(l => l.who === who);
+function setReactionWho(postId, who) {
+  reactionDraftWho[postId] = who;
+  updateReactionsDOM(postId);
+}
+
+function toggleReactionInput(postId) {
+  openReactionInput[postId] = !openReactionInput[postId];
+  updateReactionsDOM(postId);
+}
+
+async function setReaction(postId, who, emoji) {
+  const existing = (reactionsByPost[postId] || []).find(r => r.who === who);
   try {
-    if (existing) {
-      const { error } = await sb.from('likes').delete().eq('id', existing.id);
+    if (existing && existing.emoji === emoji) {
+      const { error } = await sb.from('reactions').delete().eq('id', existing.id);
+      if (error) throw error;
+    } else if (existing) {
+      const { error } = await sb.from('reactions').update({ emoji }).eq('id', existing.id);
       if (error) throw error;
     } else {
-      const { error } = await sb.from('likes').insert([{ post_id: postId, who }]);
+      const { error } = await sb.from('reactions').insert([{ post_id: postId, who, emoji }]);
       if (error) throw error;
     }
-    await refreshLikes(postId);
+    openReactionInput[postId] = false;
+    await refreshReactions(postId);
   } catch (err) {
     console.error(err);
-    showToast('Error al dar like');
+    showToast('Error al reaccionar');
   }
 }
 
-async function refreshLikes(postId) {
+async function removeReaction(postId, who) {
+  const existing = (reactionsByPost[postId] || []).find(r => r.who === who);
+  if (!existing) return;
   try {
-    const { data, error } = await sb.from('likes').select('*').eq('post_id', postId);
+    const { error } = await sb.from('reactions').delete().eq('id', existing.id);
     if (error) throw error;
-    likesByPost[postId] = data || [];
-    renderGallery();
+    await refreshReactions(postId);
+  } catch (err) { console.error(err); showToast('Error al quitar reacción'); }
+}
+
+async function submitCustomReaction(postId) {
+  const input = document.getElementById('reactionInput-' + postId);
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) return;
+  input.value = '';
+  const who = reactionDraftWho[postId] || 'aaron';
+  await setReaction(postId, who, val.slice(0, 4));
+}
+
+async function refreshReactions(postId) {
+  try {
+    const { data, error } = await sb.from('reactions').select('*').eq('post_id', postId);
+    if (error) throw error;
+    reactionsByPost[postId] = data || [];
+    updateReactionsDOM(postId);
   } catch (err) {
     console.error(err);
   }
@@ -562,7 +634,7 @@ async function fetchData() {
   if (error) throw error;
   allPosts = data || [];
   await loadComments();
-  await loadLikes();
+  await loadReactions();
 }
 
 async function loadPosts() {
@@ -578,8 +650,9 @@ async function loadPosts() {
   }
 }
 
-// Silent background refresh (used by realtime updates) — no overlay, no jump.
-async function softReload() {
+// Used when a new post appears/disappears (from either partner). Fetches fresh
+// data and only rebuilds the gallery — no overlay, so it stays feeling static.
+async function reloadPostsSilently() {
   try {
     await fetchData();
     render();
@@ -597,15 +670,9 @@ function setFilter(f, el) {
 
 function renderStaticIcons() {
   document.getElementById('logoIcon').innerHTML = icon('plate');
-  document.getElementById('playerIconAaron').innerHTML = icon('flame');
-  document.getElementById('playerIconAndrea').innerHTML = icon('heart');
-  document.getElementById('uploadIconAaron').innerHTML = icon('flame');
-  document.getElementById('uploadIconAndrea').innerHTML = icon('heart');
+  document.getElementById('galleryIcon').innerHTML = icon('photo');
   document.getElementById('dropIconAaron').innerHTML = icon('camera');
   document.getElementById('dropIconAndrea').innerHTML = icon('camera');
-  document.getElementById('aaronBtnIcon').innerHTML = icon('flame');
-  document.getElementById('andreaBtnIcon').innerHTML = icon('heart');
-  document.getElementById('galleryIcon').innerHTML = icon('photo');
 }
 
 function render() {
@@ -617,8 +684,8 @@ function render() {
 
   document.getElementById('aaronCount').textContent = aaronN;
   document.getElementById('andreaCount').textContent = andreaN;
-  document.getElementById('prog-aaron').innerHTML = `<span class="icon">${icon('flame')}</span> Aaron ${aaronN}`;
-  document.getElementById('prog-andrea').innerHTML = `<span class="icon">${icon('heart')}</span> Andrea ${andreaN}`;
+  document.getElementById('prog-aaron').innerHTML = `${avatarBadge('aaron','sm')} Aaron ${aaronN}`;
+  document.getElementById('prog-andrea').innerHTML = `${avatarBadge('andrea','sm')} Andrea ${andreaN}`;
 
   const pct = total === 0 ? 50 : (aaronN / total) * 100;
   document.getElementById('progressFill').style.width = pct + '%';
@@ -627,7 +694,7 @@ function render() {
   banner.className = 'winner-banner';
   if (total > 0) {
     if (aaronN > andreaN) {
-      banner.innerHTML = `<span class="icon">${icon('flame')}</span> ¡Aaron lidera con ${aaronN} comidas este mes!`;
+      banner.innerHTML = `<span class="icon">${icon('crown')}</span> ¡Aaron lidera con ${aaronN} comidas este mes!`;
       banner.className = 'winner-banner show aaron';
     } else if (andreaN > aaronN) {
       banner.innerHTML = `<span class="icon">${icon('crown')}</span> ¡Andrea lidera con ${andreaN} comidas este mes!`;
@@ -641,50 +708,69 @@ function render() {
   renderGallery();
 }
 
-function renderLikesHTML(p) {
-  const list = likesByPost[p.id] || [];
-  const likedAaron = list.some(l => l.who === 'aaron');
-  const likedAndrea = list.some(l => l.who === 'andrea');
+function renderReactionsInner(p) {
+  const list = reactionsByPost[p.id] || [];
+  const who = reactionDraftWho[p.id] || 'aaron';
+  const mine = list.find(r => r.who === who);
+  const isOpen = !!openReactionInput[p.id];
+  const badge = person => {
+    const r = list.find(x => x.who === person);
+    return `
+      <button class="reaction-badge" onclick="removeReaction('${p.id}','${person}')" title="${person === 'aaron' ? 'Aaron' : 'Andrea'}${r ? ' — toca para quitar' : ''}">
+        ${avatarBadge(person, 'sm')}<span class="reaction-emoji">${r ? r.emoji : '—'}</span>
+      </button>`;
+  };
   return `
-    <div class="likes-row">
-      <button class="like-btn aaron ${likedAaron ? 'active' : ''}" onclick="toggleLike(${p.id},'aaron')" title="Like de Aaron">${icon('flame')}</button>
-      <button class="like-btn andrea ${likedAndrea ? 'active' : ''}" onclick="toggleLike(${p.id},'andrea')" title="Like de Andrea">${icon('heart')}</button>
-      <span class="like-count">${list.length} like${list.length === 1 ? '' : 's'}</span>
+    <div class="reactions-row">
+      <div class="reaction-badges">
+        ${badge('aaron')}
+        ${badge('andrea')}
+      </div>
+      <div class="reaction-picker">
+        <div class="who-toggle">
+          <button type="button" class="who-btn aaron ${who === 'aaron' ? 'active' : ''}" onclick="setReactionWho('${p.id}','aaron')">${avatarBadge('aaron')}</button>
+          <button type="button" class="who-btn andrea ${who === 'andrea' ? 'active' : ''}" onclick="setReactionWho('${p.id}','andrea')">${avatarBadge('andrea')}</button>
+        </div>
+        <button class="reaction-quick ${mine && mine.emoji === '👍' ? 'active' : ''}" onclick="setReaction('${p.id}','${who}','👍')" title="Me gusta">👍</button>
+        <button class="reaction-quick ${mine && mine.emoji === '👎' ? 'active' : ''}" onclick="setReaction('${p.id}','${who}','👎')" title="No me gusta">👎</button>
+        <button class="reaction-add" onclick="toggleReactionInput('${p.id}')" title="Poner otro emoji">+</button>
+        ${isOpen ? `
+          <input type="text" class="reaction-emoji-input" id="reactionInput-${p.id}" placeholder="😍" maxlength="4" onkeydown="if(event.key==='Enter'){submitCustomReaction('${p.id}');}">
+          <button class="comment-send" onclick="submitCustomReaction('${p.id}')">${icon('send')}</button>
+        ` : ''}
+      </div>
     </div>
   `;
 }
 
-function renderCommentsHTML(p) {
+function renderCommentsInner(p) {
   const list = commentsByPost[p.id] || [];
   const isOpen = !!openComments[p.id];
   const who = commentDraftWho[p.id] || 'aaron';
   return `
-    <div class="comments-section">
-      <button class="comments-toggle" onclick="toggleComments(${p.id})">
-        <span class="icon">${icon('comment')}</span>
-        ${list.length} comentario${list.length === 1 ? '' : 's'} ${isOpen ? '▲' : '▼'}
-      </button>
-      ${isOpen ? `
-        <div class="comments-list">
-          ${list.length ? list.map(c => `
-            <div class="comment-item ${c.who}">
-              <span class="comment-who ${c.who}">${icon(c.who === 'aaron' ? 'flame' : 'heart')}</span>
-              <span class="comment-author">${c.who === 'aaron' ? 'Aaron' : 'Andrea'}:</span>
-              <span class="comment-text">${escHtml(c.comment_text)}</span>
-              <button class="comment-delete" onclick="deleteComment(${c.id}, ${p.id})" title="Eliminar comentario">${icon('trash')}</button>
-            </div>
-          `).join('') : `<div class="no-comments">Sin comentarios aún</div>`}
-        </div>
-        <div class="comment-form">
-          <div class="who-toggle">
-            <button type="button" class="who-btn aaron ${who === 'aaron' ? 'active' : ''}" onclick="setCommentWho(${p.id},'aaron')">${icon('flame')}</button>
-            <button type="button" class="who-btn andrea ${who === 'andrea' ? 'active' : ''}" onclick="setCommentWho(${p.id},'andrea')">${icon('heart')}</button>
+    <button class="comments-toggle" onclick="toggleComments('${p.id}')">
+      <span class="icon">${icon('comment')}</span>
+      ${list.length} comentario${list.length === 1 ? '' : 's'} ${isOpen ? '▲' : '▼'}
+    </button>
+    ${isOpen ? `
+      <div class="comments-list">
+        ${list.length ? list.map(c => `
+          <div class="comment-item ${c.who}">
+            ${avatarBadge(c.who, 'sm')}
+            <span class="comment-text"><span class="comment-author">${c.who === 'aaron' ? 'Aaron' : 'Andrea'}:</span> ${escHtml(c.comment_text)}</span>
+            <button class="comment-delete" onclick="deleteComment('${c.id}', '${p.id}')" title="Eliminar comentario">${icon('trash')}</button>
           </div>
-          <input type="text" class="comment-input" id="commentInput-${p.id}" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter'){addComment(${p.id});}">
-          <button class="comment-send" onclick="addComment(${p.id})">${icon('send')}</button>
+        `).join('') : `<div class="no-comments">Sin comentarios aún</div>`}
+      </div>
+      <div class="comment-form">
+        <div class="who-toggle">
+          <button type="button" class="who-btn aaron ${who === 'aaron' ? 'active' : ''}" onclick="setCommentWho('${p.id}','aaron')">${avatarBadge('aaron')}</button>
+          <button type="button" class="who-btn andrea ${who === 'andrea' ? 'active' : ''}" onclick="setCommentWho('${p.id}','andrea')">${avatarBadge('andrea')}</button>
         </div>
-      ` : ''}
-    </div>
+        <input type="text" class="comment-input" id="commentInput-${p.id}" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter'){addComment('${p.id}');}">
+        <button class="comment-send" onclick="addComment('${p.id}')">${icon('send')}</button>
+      </div>
+    ` : ''}
   `;
 }
 
@@ -696,19 +782,19 @@ function renderGallery() {
     gallery.innerHTML = `<div class="empty-state"><span class="icon">${icon('plate')}</span><p>${currentFilter === 'all' ? 'Aún no hay fotos este mes. ¡Suban su primera comida!' : `${name} no ha subido comidas este mes.`}</p></div>`;
     return;
   }
-  gallery.innerHTML = filtered.map((p, i) => `
-    <div class="post-card ${p.who}" style="animation-delay:${i*0.06}s">
+  gallery.innerHTML = filtered.map(p => `
+    <div class="post-card ${p.who}">
       <div class="post-accent"></div>
       ${p.img_url ? `<img class="post-img" src="${p.img_url}" alt="comida" loading="lazy">` : `<div class="post-img-placeholder"><span class="icon">${icon('plate')}</span></div>`}
       <div class="post-body">
-        <div class="post-owner"><span class="icon">${icon(p.who === 'aaron' ? 'flame' : 'heart')}</span>${p.who === 'aaron' ? 'Aaron' : 'Andrea'}</div>
+        <div class="post-owner">${avatarBadge(p.who, 'sm')} ${p.who === 'aaron' ? 'Aaron' : 'Andrea'}</div>
         <div class="post-caption">${escHtml(p.caption)}</div>
-        ${renderLikesHTML(p)}
+        <div id="reactions-${p.id}">${renderReactionsInner(p)}</div>
         <div class="post-footer">
           <span class="post-date"><span class="icon">${icon('calendar')}</span>${p.date_label}</span>
-          <button class="delete-btn" onclick="deletePost(${p.id}, '${(p.img_url||'').replace(/'/g,"\\'")}')"><span class="icon">${icon('trash')}</span></button>
+          <button class="delete-btn" onclick="deletePost('${p.id}', '${(p.img_url||'').replace(/'/g,"\\'")}')"><span class="icon">${icon('trash')}</span></button>
         </div>
-        ${renderCommentsHTML(p)}
+        <div class="comments-section" id="comments-${p.id}">${renderCommentsInner(p)}</div>
       </div>
     </div>
   `).join('');
@@ -735,12 +821,19 @@ function escHtml(s) {
   });
 });
 
-// Realtime: si el otro sube algo, comenta o da like, se actualiza automático
-// (softReload, sin overlay de pantalla completa, para que no se sienta como recarga)
+// Realtime sync: when the other person adds/removes a post we do a silent full
+// refresh (new photos are expected to appear). For comments/reactions we only
+// refresh that one post's own little panel — completely static, no jump.
 sb.channel('posts-realtime')
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => { softReload(); })
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, () => { softReload(); })
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'likes' }, () => { softReload(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => { reloadPostsSilently(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, payload => {
+    const pid = payload.new?.post_id ?? payload.old?.post_id;
+    if (pid != null && findPost(pid)) refreshComments(pid); else reloadPostsSilently();
+  })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'reactions' }, payload => {
+    const pid = payload.new?.post_id ?? payload.old?.post_id;
+    if (pid != null && findPost(pid)) refreshReactions(pid); else reloadPostsSilently();
+  })
   .subscribe();
 
 renderStaticIcons();
