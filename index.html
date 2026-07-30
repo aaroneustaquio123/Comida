@@ -119,7 +119,7 @@
   .upload-card.aaron .drop-zone:hover, .upload-card.aaron .drop-zone.drag-over { border-color:var(--aaron); }
   .upload-card.andrea .drop-zone:hover, .upload-card.andrea .drop-zone.drag-over { border-color:var(--andrea); }
   .drop-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .drop-icon { width:32px; height:32px; margin:0 auto 6px; color:var(--muted); }
+  .drop-icon { width:22px; height:22px; margin:0 auto 6px; color:var(--muted); }
   .drop-icon svg { width:100%; height:100%; }
   .drop-text { font-size:0.82rem; color:var(--muted); }
   .preview-img { width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; display:none; }
@@ -184,6 +184,19 @@
   }
   .toast.show { transform:translateX(-50%) translateY(0); }
 
+  /* Likes */
+  .likes-row { display:flex; align-items:center; gap:8px; margin:2px 0 10px; }
+  .like-btn {
+    width:28px; height:28px; border-radius:50%; border:1px solid var(--border); background:none;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted);
+    opacity:0.55; transition:all 0.15s; flex-shrink:0;
+  }
+  .like-btn svg { width:14px; height:14px; }
+  .like-btn:hover { opacity:0.9; transform:scale(1.08); }
+  .like-btn.aaron.active { opacity:1; color:var(--aaron); border-color:var(--aaron); background:rgba(232,137,106,0.14); }
+  .like-btn.andrea.active { opacity:1; color:var(--andrea); border-color:var(--andrea); background:rgba(201,123,175,0.14); }
+  .like-count { font-size:0.78rem; color:var(--muted); }
+
   /* Comments */
   .comments-section { border-top:1px solid var(--border); margin-top:12px; padding-top:10px; }
   .comments-toggle {
@@ -197,6 +210,9 @@
   .comment-who { flex-shrink:0; width:1em; height:1em; margin-top:2px; }
   .comment-who.aaron { color:var(--aaron); }
   .comment-who.andrea { color:var(--andrea); }
+  .comment-author { font-weight:600; margin-right:3px; white-space:nowrap; }
+  .comment-item.aaron .comment-author { color:var(--aaron); }
+  .comment-item.andrea .comment-author { color:var(--andrea); }
   .comment-text { flex:1; line-height:1.35; word-break:break-word; }
   .comment-delete { background:none; border:none; color:var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; opacity:0.5; }
   .comment-delete .icon { width:0.85em; height:0.85em; }
@@ -282,7 +298,7 @@
         <div class="drop-text">Toca para subir foto</div>
       </div>
       <img class="preview-img" id="aaronPreview" />
-      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')"><span class="icon"></span><span id="aaronBtnIcon" class="icon"></span> Publicar</button>
+      <button class="btn btn-aaron" id="aaronBtn" onclick="addPost('aaron')"><span id="aaronBtnIcon" class="icon"></span> Publicar</button>
     </div>
     <div class="upload-card andrea">
       <h3><span class="icon" id="uploadIconAndrea"></span> Subir comida — Andrea</h3>
@@ -334,6 +350,7 @@ let currentDate = new Date();
 let currentFilter = 'all';
 let allPosts = [];
 let commentsByPost = {};
+let likesByPost = {};
 let commentDraftWho = {};
 let openComments = {};
 let tempFiles = { aaron: null, andrea: null };
@@ -440,6 +457,24 @@ async function loadComments() {
   }
 }
 
+async function loadLikes() {
+  if (allPosts.length === 0) { likesByPost = {}; return; }
+  const ids = allPosts.map(p => p.id);
+  try {
+    const { data, error } = await sb.from('likes').select('*').in('post_id', ids);
+    if (error) throw error;
+    likesByPost = {};
+    (data || []).forEach(l => {
+      if (!likesByPost[l.post_id]) likesByPost[l.post_id] = [];
+      likesByPost[l.post_id].push(l);
+    });
+  } catch (err) {
+    console.error(err);
+    // if the likes table doesn't exist yet, fail silently so the rest of the app still works
+    likesByPost = {};
+  }
+}
+
 function setCommentWho(postId, who) {
   commentDraftWho[postId] = who;
   renderGallery();
@@ -450,46 +485,106 @@ function toggleComments(postId) {
   renderGallery();
 }
 
+// ---- Actions below update local state + re-render the gallery only.
+// No full-page overlay, no scroll jump — feels instant.
+
 async function addComment(postId) {
   const input = document.getElementById('commentInput-' + postId);
   if (!input) return;
   const text = input.value.trim();
   if (!text) return;
   const who = commentDraftWho[postId] || 'aaron';
+  input.value = '';
   try {
     const { error } = await sb.from('comments').insert([{ post_id: postId, who, comment_text: text }]);
     if (error) throw error;
     openComments[postId] = true;
-    await loadPosts();
+    await refreshComments(postId);
     const freshInput = document.getElementById('commentInput-' + postId);
     if (freshInput) freshInput.focus();
   } catch (err) {
     console.error(err);
+    input.value = text;
     showToast('Error al comentar');
   }
 }
 
 async function deleteComment(commentId, postId) {
   try {
-    await sb.from('comments').delete().eq('id', commentId);
+    const { error } = await sb.from('comments').delete().eq('id', commentId);
+    if (error) throw error;
     openComments[postId] = true;
-    await loadPosts();
+    await refreshComments(postId);
   } catch (err) { console.error(err); showToast('Error al eliminar comentario'); }
+}
+
+async function refreshComments(postId) {
+  try {
+    const { data, error } = await sb.from('comments').select('*').eq('post_id', postId).order('id', { ascending: true });
+    if (error) throw error;
+    commentsByPost[postId] = data || [];
+    renderGallery();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function toggleLike(postId, who) {
+  const existing = (likesByPost[postId] || []).find(l => l.who === who);
+  try {
+    if (existing) {
+      const { error } = await sb.from('likes').delete().eq('id', existing.id);
+      if (error) throw error;
+    } else {
+      const { error } = await sb.from('likes').insert([{ post_id: postId, who }]);
+      if (error) throw error;
+    }
+    await refreshLikes(postId);
+  } catch (err) {
+    console.error(err);
+    showToast('Error al dar like');
+  }
+}
+
+async function refreshLikes(postId) {
+  try {
+    const { data, error } = await sb.from('likes').select('*').eq('post_id', postId);
+    if (error) throw error;
+    likesByPost[postId] = data || [];
+    renderGallery();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function fetchData() {
+  const { data, error } = await sb.from('posts').select('*').eq('month_key', monthKey()).order('id', { ascending: false });
+  if (error) throw error;
+  allPosts = data || [];
+  await loadComments();
+  await loadLikes();
 }
 
 async function loadPosts() {
   setLoading(true);
   try {
-    const { data, error } = await sb.from('posts').select('*').eq('month_key', monthKey()).order('id', { ascending: false });
-    if (error) throw error;
-    allPosts = data || [];
-    await loadComments();
+    await fetchData();
     render();
   } catch (err) {
     console.error(err);
     showToast('Error cargando datos');
   } finally {
     setLoading(false);
+  }
+}
+
+// Silent background refresh (used by realtime updates) — no overlay, no jump.
+async function softReload() {
+  try {
+    await fetchData();
+    render();
+  } catch (err) {
+    console.error(err);
   }
 }
 
@@ -546,6 +641,19 @@ function render() {
   renderGallery();
 }
 
+function renderLikesHTML(p) {
+  const list = likesByPost[p.id] || [];
+  const likedAaron = list.some(l => l.who === 'aaron');
+  const likedAndrea = list.some(l => l.who === 'andrea');
+  return `
+    <div class="likes-row">
+      <button class="like-btn aaron ${likedAaron ? 'active' : ''}" onclick="toggleLike(${p.id},'aaron')" title="Like de Aaron">${icon('flame')}</button>
+      <button class="like-btn andrea ${likedAndrea ? 'active' : ''}" onclick="toggleLike(${p.id},'andrea')" title="Like de Andrea">${icon('heart')}</button>
+      <span class="like-count">${list.length} like${list.length === 1 ? '' : 's'}</span>
+    </div>
+  `;
+}
+
 function renderCommentsHTML(p) {
   const list = commentsByPost[p.id] || [];
   const isOpen = !!openComments[p.id];
@@ -559,10 +667,11 @@ function renderCommentsHTML(p) {
       ${isOpen ? `
         <div class="comments-list">
           ${list.length ? list.map(c => `
-            <div class="comment-item">
+            <div class="comment-item ${c.who}">
               <span class="comment-who ${c.who}">${icon(c.who === 'aaron' ? 'flame' : 'heart')}</span>
+              <span class="comment-author">${c.who === 'aaron' ? 'Aaron' : 'Andrea'}:</span>
               <span class="comment-text">${escHtml(c.comment_text)}</span>
-              <button class="comment-delete" onclick="deleteComment(${c.id}, ${p.id})">${icon('trash')}</button>
+              <button class="comment-delete" onclick="deleteComment(${c.id}, ${p.id})" title="Eliminar comentario">${icon('trash')}</button>
             </div>
           `).join('') : `<div class="no-comments">Sin comentarios aún</div>`}
         </div>
@@ -594,6 +703,7 @@ function renderGallery() {
       <div class="post-body">
         <div class="post-owner"><span class="icon">${icon(p.who === 'aaron' ? 'flame' : 'heart')}</span>${p.who === 'aaron' ? 'Aaron' : 'Andrea'}</div>
         <div class="post-caption">${escHtml(p.caption)}</div>
+        ${renderLikesHTML(p)}
         <div class="post-footer">
           <span class="post-date"><span class="icon">${icon('calendar')}</span>${p.date_label}</span>
           <button class="delete-btn" onclick="deletePost(${p.id}, '${(p.img_url||'').replace(/'/g,"\\'")}')"><span class="icon">${icon('trash')}</span></button>
@@ -625,10 +735,12 @@ function escHtml(s) {
   });
 });
 
-// Realtime: si el otro sube algo o comenta, se actualiza automático
+// Realtime: si el otro sube algo, comenta o da like, se actualiza automático
+// (softReload, sin overlay de pantalla completa, para que no se sienta como recarga)
 sb.channel('posts-realtime')
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => { loadPosts(); })
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, () => { loadPosts(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => { softReload(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, () => { softReload(); })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'likes' }, () => { softReload(); })
   .subscribe();
 
 renderStaticIcons();
