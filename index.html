@@ -212,9 +212,11 @@
   }
   .reaction-add:hover { color:var(--text); border-color:var(--muted); }
   .reaction-emoji-input {
-    width:56px; background:rgba(180,130,100,0.06); border:1px solid var(--border);
-    border-radius:16px; padding:5px 8px; font-size:0.9rem; outline:none; text-align:center;
+    width:110px; background:#fff; border:2px solid var(--gold);
+    border-radius:16px; padding:6px 10px; font-size:1rem; outline:none; text-align:center;
+    box-shadow:0 2px 8px rgba(242,197,114,0.35);
   }
+  .reaction-add.open { color:var(--text); border-color:var(--muted); border-style:solid; transform:rotate(45deg); }
 
   /* Comments */
   .comments-section { border-top:1px solid var(--border); margin-top:10px; padding-top:10px; }
@@ -230,9 +232,14 @@
   .comment-item.aaron .comment-author { color:var(--aaron); }
   .comment-item.andrea .comment-author { color:var(--andrea); }
   .comment-text { flex:1; line-height:1.35; word-break:break-word; padding-top:1px; }
-  .comment-delete { background:none; border:none; color:var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; opacity:0.7; padding:2px; }
-  .comment-delete .icon { width:0.9em; height:0.9em; }
-  .comment-delete:hover { opacity:1; color:#e05555; }
+  .comment-delete {
+    background:rgba(224,85,85,0.1); border:1px solid rgba(224,85,85,0.25); color:#c74d3c; cursor:pointer;
+    flex-shrink:0; display:flex; align-items:center; gap:4px; opacity:1; padding:4px 9px;
+    border-radius:20px; font-size:0.7rem; font-weight:600; font-family:'DM Sans',sans-serif;
+    white-space:nowrap; transition:background 0.15s;
+  }
+  .comment-delete .icon { width:0.95em; height:0.95em; }
+  .comment-delete:hover { background:rgba(224,85,85,0.22); }
   .no-comments { font-size:0.78rem; color:var(--muted); padding:4px 2px; }
   .comment-form { display:flex; align-items:center; gap:6px; margin-top:8px; }
   .who-toggle { display:flex; gap:4px; flex-shrink:0; }
@@ -575,6 +582,12 @@ function setReactionWho(postId, who) {
 function toggleReactionInput(postId) {
   openReactionInput[postId] = !openReactionInput[postId];
   updateReactionsDOM(postId);
+  if (openReactionInput[postId]) {
+    setTimeout(() => {
+      const el = document.getElementById('reactionInput-' + postId);
+      if (el) el.focus();
+    }, 30);
+  }
 }
 
 async function setReaction(postId, who, emoji) {
@@ -615,7 +628,7 @@ async function submitCustomReaction(postId) {
   if (!val) return;
   input.value = '';
   const who = reactionDraftWho[postId] || 'aaron';
-  await setReaction(postId, who, val.slice(0, 4));
+  await setReaction(postId, who, val.slice(0, 8));
 }
 
 async function refreshReactions(postId) {
@@ -733,10 +746,10 @@ function renderReactionsInner(p) {
         </div>
         <button class="reaction-quick ${mine && mine.emoji === '👍' ? 'active' : ''}" onclick="setReaction('${p.id}','${who}','👍')" title="Me gusta">👍</button>
         <button class="reaction-quick ${mine && mine.emoji === '👎' ? 'active' : ''}" onclick="setReaction('${p.id}','${who}','👎')" title="No me gusta">👎</button>
-        <button class="reaction-add" onclick="toggleReactionInput('${p.id}')" title="Poner otro emoji">+</button>
+        <button class="reaction-add ${isOpen ? 'open' : ''}" onclick="toggleReactionInput('${p.id}')" title="Poner cualquier emoji">+</button>
         ${isOpen ? `
-          <input type="text" class="reaction-emoji-input" id="reactionInput-${p.id}" placeholder="😍" maxlength="4" onkeydown="if(event.key==='Enter'){submitCustomReaction('${p.id}');}">
-          <button class="comment-send" onclick="submitCustomReaction('${p.id}')">${icon('send')}</button>
+          <input type="text" class="reaction-emoji-input" id="reactionInput-${p.id}" placeholder="Tu emoji aquí" maxlength="8" onkeydown="if(event.key==='Enter'){submitCustomReaction('${p.id}');}">
+          <button class="comment-send" onclick="submitCustomReaction('${p.id}')" title="Enviar">${icon('send')}</button>
         ` : ''}
       </div>
     </div>
@@ -758,7 +771,7 @@ function renderCommentsInner(p) {
           <div class="comment-item ${c.who}">
             ${avatarBadge(c.who, 'sm')}
             <span class="comment-text"><span class="comment-author">${c.who === 'aaron' ? 'Aaron' : 'Andrea'}:</span> ${escHtml(c.comment_text)}</span>
-            <button class="comment-delete" onclick="deleteComment('${c.id}', '${p.id}')" title="Eliminar comentario">${icon('trash')}</button>
+            <button class="comment-delete" onclick="deleteComment('${c.id}', '${p.id}')" title="Eliminar comentario">${icon('trash')} Eliminar</button>
           </div>
         `).join('') : `<div class="no-comments">Sin comentarios aún</div>`}
       </div>
